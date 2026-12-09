@@ -13,3 +13,13 @@ export const REQUIRED_CSV_FIELDS = Object.freeze([
   LINKEDIN_CSV_FIELDS.LAST_NAME,
   LINKEDIN_CSV_FIELDS.EMAIL,
 ]);
+
+export const OUTPUT_CSV_FIELDS = Object.freeze([
+  "First Name",
+  "Last Name",
+  "Email Address",
+  "Company",
+  "Position",
+  "URL",
+  "Connected On",
+]);
