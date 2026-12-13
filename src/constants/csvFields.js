@@ -2,7 +2,7 @@ export const LINKEDIN_CSV_FIELDS = Object.freeze({
   FIRST_NAME: "First Name",
   LAST_NAME: "Last Name",
   PROFILE_URL: "URL",
-  EMAIL: "Email",
+  EMAIL: "Email Address",
   COMPANY: "Company",
   POSITION: "Position",
   CONNECTED_ON: "Connected On",

@@ -1,12 +1,12 @@
 import Papa from "papaparse";
 
-import { REQUIRED_CSV_FIELDS } from "../constants/csvFields";
+import { REQUIRED_CSV_FIELDS } from "../constants/csvFields.js";
 
 const findHeaderIndex = (lines) => {
   return lines.findIndex((line) => {
-    const { data, error } = Papa.parse(line, { delimiter: "," });
+    const { data, errors } = Papa.parse(line, { delimiter: "," });
 
-    if (error.length > 0) {
+    if (errors.length > 0) {
       return false;
     }
 
@@ -39,7 +39,7 @@ export const parseLinkedInCSV = (csvText) => {
 
   const cleanedCSV = cleanCSV(csvText);
 
-  const result = Papa.parse(cleanCSV, {
+  const result = Papa.parse(cleanedCSV, {
     header: true,
     delimiter: ",",
     skipEmptyLines: "greedy",
