@@ -2,7 +2,7 @@ import { LINKEDIN_CSV_FIELDS } from "../constants/csvFields.js";
 
 import { normalizeEmail, isValidEmail } from "../utils/emailValidator.js";
 
-export const normalizeString = (value) => {
+const normalizeString = (value) => {
   if (typeof value !== "string") return "";
 
   return value.trim();
