@@ -11,9 +11,9 @@ const normalizeString = (value) => {
 export const getEmailStatus = (email) => {
   const normalizedEmail = normalizeEmail(email);
 
-  if (!normalizedEmail) return "Missing";
+  if (!normalizedEmail) return "missing";
 
-  return isValidEmail(email) ? "Valid" : "Invalid";
+  return isValidEmail(normalizedEmail) ? "valid" : "invalid";
 };
 
 export const normalizeContact = (contact) => {
