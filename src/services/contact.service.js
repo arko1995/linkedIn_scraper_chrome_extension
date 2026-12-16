@@ -41,3 +41,51 @@ export const normalizeContacts = (contacts) => {
 
   return contacts.map(normalizeContact);
 };
+
+export const filterContactsByEmailStatus = (contacts, status = "all") => {
+  if (!Array.isArray(contacts)) {
+    throw new TypeError("Contacts must be an array");
+  }
+
+  if (status === "all") return [...contacts];
+
+  if (!["valid", "missing", "invalid"].includes(status)) {
+    throw new Error(`Invalid email status: ${status}`);
+  }
+
+  return contacts.filter((contact) => contact.emailStatus === status);
+};
+
+export const getUniqueEmailContacts = (contacts) => {
+  const validContacts = filterContactsByEmailStatus(contacts, "valid");
+
+  const seenEmails = new Map();
+
+  return validContacts.filter((contact) => {
+    const emailKey = contact.email.toLowerCase();
+
+    if (seenEmails.has(emailKey)) return false;
+
+    seenEmails.add(emailKey);
+    return true;
+  });
+};
+
+export const getContactStatistics = (contacts) => {
+  const validContacts = filterContactsByEmailStatus(contacts, "valid");
+
+  const missingContacts = filterContactsByEmailStatus(contacts, "missing");
+
+  const invalidContacts = filterContactsByEmailStatus(contacts, "invalid");
+
+  const uniqueEmailContacts = getUniqueEmailContacts(contacts);
+
+  return {
+    totalContacts: contacts.length,
+    contactsWithValidEmail: validContacts.length,
+    contactsWithoutEmail: missingContacts.length,
+    contactsWithInvalidEmail: invalidContacts.length,
+    duplicateEmails: validContacts.length - uniqueEmailContacts.length,
+    uniqueValidEmails: uniqueEmailContacts.length,
+  };
+};
