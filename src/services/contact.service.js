@@ -59,7 +59,7 @@ export const filterContactsByEmailStatus = (contacts, status = "all") => {
 export const getUniqueEmailContacts = (contacts) => {
   const validContacts = filterContactsByEmailStatus(contacts, "valid");
 
-  const seenEmails = new Map();
+  const seenEmails = new Set();
 
   return validContacts.filter((contact) => {
     const emailKey = contact.email.toLowerCase();
