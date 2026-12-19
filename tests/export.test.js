@@ -88,7 +88,7 @@ test("Exports all contacts in all mode", () => {
 });
 
 test("Exports only valid email contacts in valid mode", () => {
-  const csv = generateContactsCSV(sampleContacts);
+  const csv = generateContactsCSV(sampleContacts, "valid");
   const result = parseExportCSV(csv);
 
   assert.equal(result.data.length, 3);
