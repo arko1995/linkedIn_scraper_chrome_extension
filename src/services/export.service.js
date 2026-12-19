@@ -44,11 +44,13 @@ export const generateContactsCSV = (contacts, mode = "all") => {
 
   const rows = selectedContacts.map(mapContactToCSVRow);
 
-  return Papa.unparse(rows, {
-    columns: OUTPUT_CSV_FIELDS,
-    header: true,
-    delimiter: ",",
-    newline: "\r\n",
-    escapeFormulae: true,
-  });
+  return Papa.unparse(
+    { fields: OUTPUT_CSV_FIELDS, data: rows },
+    {
+      header: true,
+      delimiter: ",",
+      newline: "\r\n",
+      escapeFormulae: true,
+    },
+  );
 };
