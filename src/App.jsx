@@ -1,13 +1,18 @@
 import Header from "./components/Header.jsx";
 import FileUpload from "./components/FileUpload.jsx";
+import Statistics from "./components/Statistics.jsx";
 
 import useContacts from "./hooks/useContacts.js";
+
+import { getContactStatistics } from "./services/contact.service.js";
 
 import "./App.css";
 
 const App = () => {
   const { contacts, fileName, error, isLoading, hasImported, importContacts } =
     useContacts();
+
+  const statistics = hasImported ? getContactStatistics(contacts) : null;
 
   return (
     <div className="app">
@@ -28,6 +33,8 @@ const App = () => {
           hasImported={hasImported}
           totalContacts={contacts.length}
         />
+
+        {hasImported && statistics && <Statistics statistics={statistics} />}
       </main>
 
       <footer className="app-footer">
