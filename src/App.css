@@ -1,0 +1,81 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 32px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.header-brand h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0966c2;
+}
+
+.header-brand p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.privacy-label {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: #ecfdf5;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px;
+  flex: 1;
+}
+
+.page-introduction {
+  margin-bottom: 24px;
+}
+
+.page-introduction h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.page-introduction p {
+  margin-top: 8px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.app-footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 16px;
+  }
+
+  .app-content {
+    padding: 20px 16px;
+  }
+
+  .page-introduction h2 {
+    font-size: 24px;
+  }
+}
